@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「決鬥 25」紙牌對戰遊戲 by Wiwi.Blog</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Lobby Screen -->
+    <div class="lobby-container" id="lobbyContainer">
+        <h2 class="game-title">「決鬥 25」紙牌對戰遊戲 v3.0</h2>
+        <div class="game-rules">by <a href="https://wiwi.blog">Wiwi Kuan</a> | <a href="https://wiwi.blog/blog/simple-card-battle-game">怎麼玩？</a><br />♠️♣️ 攻擊 |  ♦️ 反擊 |  ♥️ 回血</div>
+        <hr />
+
+        <div class="mode-selection">
+            <h3>選擇遊戲模式</h3>
+
+            <div class="input-group">
+                <label>你的名字：</label>
+                <input type="text" id="playerNameInput" placeholder="輸入你的名字" maxlength="20" />
+            </div>
+
+            <div class="mode-buttons">
+                <button class="mode-button" id="createRoomBtn">建立房間（雙人對戰）</button>
+                <button class="mode-button" id="joinRoomBtn">加入房間（雙人對戰）</button>
+                <button class="mode-button" id="playAIBtn">對戰電腦（單人）</button>
+            </div>
+
+            <div class="room-code-input" id="roomCodeInput" style="display: none;">
+                <label>房間代碼：</label>
+                <input type="text" id="roomCodeField" placeholder="輸入6位房間代碼" maxlength="6" />
+                <button class="action-button" id="joinRoomSubmit">加入</button>
+                <button class="action-button secondary" id="cancelJoin">取消</button>
+            </div>
+
+            <div class="status-message" id="statusMessage"></div>
+
+            <div class="room-info" id="roomInfo" style="display: none;">
+                <h3>房間代碼：<span id="displayRoomCode"></span></h3>
+                <p id="waitingMessage">等待對手加入...</p>
+                <button class="action-button" id="startGameBtn" style="display: none;">開始遊戲</button>
+                <button class="action-button secondary" id="leaveLobby">離開房間</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <div class="game-header">
+            <h2 class="game-title">「決鬥 25」紙牌對戰遊戲</h2>
+            <div class="game-mode-info" id="gameModeInfo"></div>
+        </div>
+
+        <div class="game-rules">♠️♣️ 攻擊 |  ♦️ 反擊 |  ♥️ 回血</div>
+
+        <hr />
+
+        <div class="hp-display">
+            <span class="player-hp"><span id="playerName">玩家</span>：<span id="playerHp">25</span> HP</span>
+            <span class="computer-hp"><span id="opponentName">對手</span>：<span id="computerHp">25</span> HP</span>
+        </div>
+
+        <div>
+            <div class="hand-title">你的手牌（點擊出牌）:</div>
+            <div class="card-container" id="playerHand"></div>
+        </div>
+
+        <div class="waiting-indicator" id="waitingIndicator" style="display: none;">
+            等待對手出牌...
+        </div>
+
+        <div class="battle-log" id="battleResult">點擊手牌出牌開始對戰！</div>
+
+        <div class="game-over" id="gameOverMessage"></div>
+
+        <button class="restart-button" id="restartButton" style="display: none;">回到大廳</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/gameLogic.js"></script>
+    <script src="/js/aiEngine.js"></script>
+    <script src="/js/multiplayerClient.js"></script>
+    <script src="/js/ui.js"></script>
+</body>
+</html>
